@@ -388,7 +388,7 @@ The answer has names, load and player counts. No hosts, no passwords.
 | Everything looks right, but no sound                                 | Lavalink older than 4.2.0. Since March 2026 Discord accepts only end-to-end encrypted voice, and 4.2.0 is the first version that can do it              |
 | Searches find nothing                                                | The default engine is `deezer`, which needs a plugin such as [LavaSrc](https://github.com/topi314/LavaSrc). Set `defaultSearchEngine`                   |
 | YouTube does not work                                                | Lavalink moved it to a [plugin](https://github.com/lavalink-devs/youtube-source)                                                                       |
-| A Spotify, Apple Music, Deezer or Tidal song plays another recording | These tracks are looked up by artist and title on YouTube Music, and the first hit is played. The title in the queue stays the original one             |
+| A Spotify, Apple Music, Deezer or Tidal song plays another recording | These tracks are looked up on YouTube Music, then on YouTube, and compared by title, artist and length. If nothing matches, the first hit plays under its own name |
 | The song stops when the last person leaves                           | That is `trackHeld`, see [24/7](#stay-in-the-channel-247)                                                                                              |
 
 Still stuck? Open an issue with your Lavalink version and the log around the problem. Take tokens and passwords out first.
