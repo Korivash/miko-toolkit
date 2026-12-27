@@ -651,3 +651,17 @@ test("switched off: one server per request, a failed song is reported at once an
   assert.equal(player.node, s.a);
   assert.deepEqual(s.b.calls, []);
 });
+
+test("the other node plays the song that was asked for, never another one of the same length", async () => {
+  const wanted = (title: string, author?: string) =>
+    createMikoTrack({ encoded: "w", info: { title, author, length: 200_000, sourceName: "youtube" } });
+  const find = (titles: string[], track: MikoTrack) => {
+    const node = fakeNode("b");
+    node.answer = () => found(...titles);
+    return new NodeCover({ names: ["a", "b"] }).findOn(node, track);
+  };
+  const upload = wanted("Excision - Throwin' Elbows (Official Video)", "Some Channel");
+  assert.equal(await find(["Bonebreaker", "Robo Kitty"], upload), null);
+  assert.equal((await find(["Bonebreaker", "Excision Throwin' Elbows"], upload))?.title, "Excision Throwin' Elbows");
+  assert.equal((await find(["Bonebreaker", "Throwin' Elbows"], wanted("Throwin' Elbows")))?.title, "Throwin' Elbows");
+});

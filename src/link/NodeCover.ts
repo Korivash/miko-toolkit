@@ -1,6 +1,7 @@
 import type { MikoSearchResult, MikoTrack } from "../types.js";
 import type { MikoLavalinkNode } from "../audio/MikoLavalinkNode.js";
 import { normalizeSearch } from "../audio/MikoSearchNormalizer.js";
+import { findSameSong } from "../audio/SameSong.js";
 
 export type CoverKind = "youtubeSearch" | "youtubePlay" | "other";
 
@@ -60,6 +61,13 @@ export function isGoneForAll(reason: unknown): boolean {
   return /private video|video is private|been removed|removed by|been deleted|terminated|copyright|does not exist|premieres in|event will begin/i.test(
     String(reason ?? ""),
   );
+}
+
+function sameSong(tracks: MikoTrack[], { title, author, duration, raw }: MikoTrack): MikoTrack | undefined {
+  const artist = author === "Unknown" ? "" : author;
+  const found = findSameSong(tracks, { title, author: artist, duration, raw });
+  // Uploads are often called "Artist - Title", with the channel as the author.
+  return found ?? (/ [-–] /.test(title) ? findSameSong(tracks, { title, duration }) : undefined);
 }
 
 export class NodeCover {
@@ -192,10 +200,8 @@ export class NodeCover {
       if (!identifier) continue;
       try {
         const { tracks } = normalizeSearch(await node.rest.loadTracks(identifier), { requester: track.requester });
-        const found =
-          identifier === link
-            ? tracks[0]
-            : tracks.find((item) => !wanted || !item.duration || Math.abs(item.duration - wanted) <= 7_000);
+        const near = tracks.filter((item) => !wanted || !item.duration || Math.abs(item.duration - wanted) <= 7_000);
+        const found = identifier === link ? tracks[0] : sameSong(near, track);
         if (found?.encoded) return found;
       } catch {}
     }
