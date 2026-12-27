@@ -1,0 +1,17 @@
+services:
+  lavalink-a:
+    image: ghcr.io/lavalink-devs/lavalink:4
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 2333
+      LAVALINK_SERVER_PASSWORD: youshallnotpass
+    ports: ["127.0.0.1:2333:2333"]
+
+  lavalink-b:
+    image: ghcr.io/lavalink-devs/lavalink:4
+    profiles: [two]
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 2333
+      LAVALINK_SERVER_PASSWORD: youshallnotpass
+    ports: ["127.0.0.1:2334:2333"]

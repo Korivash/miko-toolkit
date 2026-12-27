@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">A node dies in the middle of a song</title>
+<desc id="d">Timeline. Node a plays until its connection breaks at 1:23. The player keeps that position, moves to node b with voice, filters, volume and position in one request, and node b goes on at 1:23. The listener hears a short gap.</desc>
+<style>.f{font-family:"Trebuchet MS","Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}</style>
+<rect width="1200" height="520" rx="22" fill="#13202f"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="560" y="54" width="140" height="386" fill="#1d3144"/>
+<text class="f" x="40" y="106" font-size="21" font-weight="700" fill="#f3e6cb">node a</text><text class="f" x="40" y="129" font-size="15" fill="#9fb0c0">Lavalink server</text><text class="f" x="40" y="206" font-size="21" font-weight="700" fill="#f3e6cb">player</text><text class="f" x="40" y="229" font-size="15" fill="#9fb0c0">in your bot</text><text class="f" x="40" y="306" font-size="21" font-weight="700" fill="#f3e6cb">node b</text><text class="f" x="40" y="329" font-size="15" fill="#9fb0c0">Lavalink server</text><text class="f" x="40" y="406" font-size="21" font-weight="700" fill="#f3e6cb">the listener</text><text class="f" x="40" y="429" font-size="15" fill="#9fb0c0">hears</text>
+<g stroke="#2f4a63" stroke-width="2" stroke-dasharray="2 9"><path d="M210 105 H1160 M210 205 H1160 M210 305 H1160 M210 405 H1160"/></g>
+<path d="M214.0 95.9 L221.0 120.2 L228.0 84.8 L235.0 128.4 L242.0 80.7 L249.0 127.9 L256.0 85.3 L263.0 120.5 L270.0 94.0 L277.0 115.8 L284.0 91.8 L291.0 118.9 L298.0 91.9 L305.0 116.5 L312.0 95.4 L319.0 115.0 L326.0 94.8 L333.0 114.1 L340.0 93.4 L347.0 119.8 L354.0 87.0 L361.0 125.4 L368.0 83.7 L375.0 125.1 L382.0 88.2 L389.0 116.8 L396.0 92.8 L403.0 123.0 L410.0 82.3 L417.0 130.4 L424.0 79.3 L431.0 128.6 L438.0 85.5 L445.0 119.3 L452.0 95.7 L459.0 118.9 L466.0 88.0 L473.0 123.2 L480.0 87.3 L487.0 120.7 L494.0 91.8 L501.0 115.8 L508.0 95.6 L515.0 114.2 L522.0 94.7 L529.0 117.3 L536.0 90.3 L543.0 121.5 L550.0 87.8 L557.0 121.1" stroke="#8fc7bd" stroke-width="4"/>
+<path d="M547 92 l26 26 M573 92 l-26 26" stroke="#ff6b5e" stroke-width="7"/>
+<path d="M214 205 H560" stroke="#f3e6cb" stroke-width="5"/>
+<path d="M560 205 H700" stroke="#ffd27d" stroke-width="5" stroke-dasharray="1 12"/>
+<path d="M700 205 H1160" stroke="#f3e6cb" stroke-width="5"/>
+<circle cx="560" cy="205" r="10" fill="#ffd27d"/><circle cx="700" cy="205" r="10" fill="#f3e6cb"/>
+<path d="M560 132 V190" stroke="#ff6b5e" stroke-width="3"/>
+<path d="M700 220 V284 m-8 -10 l8 10 l8 -10" stroke="#ff8a4c" stroke-width="4"/>
+<path d="M700.0 295.9 L707.0 320.2 L714.0 284.8 L721.0 328.4 L728.0 280.7 L735.0 327.9 L742.0 285.3 L749.0 320.5 L756.0 294.0 L763.0 315.8 L770.0 291.8 L777.0 318.9 L784.0 291.9 L791.0 316.5 L798.0 295.4 L805.0 315.0 L812.0 294.8 L819.0 314.1 L826.0 293.4 L833.0 319.8 L840.0 287.0 L847.0 325.4 L854.0 283.7 L861.0 325.1 L868.0 288.2 L875.0 316.8 L882.0 292.8 L889.0 323.0 L896.0 282.3 L903.0 330.4 L910.0 279.3 L917.0 328.6 L924.0 285.5 L931.0 319.3 L938.0 295.7 L945.0 318.9 L952.0 288.0 L959.0 323.2 L966.0 287.3 L973.0 320.7 L980.0 291.8 L987.0 315.8 L994.0 295.6 L1001.0 314.2 L1008.0 294.7 L1015.0 317.3 L1022.0 290.3 L1029.0 321.5 L1036.0 287.8 L1043.0 321.1 L1050.0 291.8 L1057.0 314.4 L1064.0 290.5 L1071.0 324.6 L1078.0 281.5 L1085.0 330.5 L1092.0 279.9 L1099.0 327.3 L1106.0 287.4 L1113.0 316.8 L1120.0 292.6 L1127.0 322.5 L1134.0 284.1 L1141.0 327.2 L1148.0 283.7 L1155.0 323.8" stroke="#ff8a4c" stroke-width="4"/>
+<path d="M214.0 398.7 L221.0 415.5 L228.0 391.0 L235.0 421.2 L242.0 388.2 L249.0 420.9 L256.0 391.3 L263.0 415.7 L270.0 397.4 L277.0 412.5 L284.0 395.9 L291.0 414.6 L298.0 395.9 L305.0 412.9 L312.0 398.4 L319.0 411.9 L326.0 397.9 L333.0 411.3 L340.0 397.0 L347.0 415.2 L354.0 392.5 L361.0 419.2 L368.0 390.3 L375.0 418.9 L382.0 393.4 L389.0 413.2 L396.0 396.5 L403.0 417.5 L410.0 389.3 L417.0 422.6 L424.0 387.2 L431.0 421.3 L438.0 391.5 L445.0 414.9 L452.0 398.6 L459.0 414.6 L466.0 393.2 L473.0 417.6 L480.0 392.8 L487.0 415.9 L494.0 395.9 L501.0 412.5 L508.0 398.5 L515.0 411.3 L522.0 397.9 L529.0 413.5 L536.0 394.8 L543.0 416.4 L550.0 393.1 L557.0 416.1" stroke="#8fc7bd" stroke-width="4"/>
+<path d="M700.0 398.7 L707.0 415.5 L714.0 391.0 L721.0 421.2 L728.0 388.2 L735.0 420.9 L742.0 391.3 L749.0 415.7 L756.0 397.4 L763.0 412.5 L770.0 395.9 L777.0 414.6 L784.0 395.9 L791.0 412.9 L798.0 398.4 L805.0 411.9 L812.0 397.9 L819.0 411.3 L826.0 397.0 L833.0 415.2 L840.0 392.5 L847.0 419.2 L854.0 390.3 L861.0 418.9 L868.0 393.4 L875.0 413.2 L882.0 396.5 L889.0 417.5 L896.0 389.3 L903.0 422.6 L910.0 387.2 L917.0 421.3 L924.0 391.5 L931.0 414.9 L938.0 398.6 L945.0 414.6 L952.0 393.2 L959.0 417.6 L966.0 392.8 L973.0 415.9 L980.0 395.9 L987.0 412.5 L994.0 398.5 L1001.0 411.3 L1008.0 397.9 L1015.0 413.5 L1022.0 394.8 L1029.0 416.4 L1036.0 393.1 L1043.0 416.1 L1050.0 395.9 L1057.0 411.5 L1064.0 394.9 L1071.0 418.6 L1078.0 388.7 L1085.0 422.7 L1092.0 387.6 L1099.0 420.5 L1106.0 392.8 L1113.0 413.1 L1120.0 396.4 L1127.0 417.1 L1134.0 390.5 L1141.0 420.3 L1148.0 390.3 L1155.0 418.0" stroke="#ff8a4c" stroke-width="4"/>
+</g>
+<g class="f" font-size="16" fill="#f3e6cb">
+<text x="560" y="42" text-anchor="middle" fill="#ff6b5e">connection lost</text>
+<text x="546" y="186" text-anchor="end">song is at 1:23</text>
+<text x="630" y="238" text-anchor="middle" font-size="15" fill="#ffd27d">clock stands still</text>
+<text x="718" y="240" fill="#ff8a4c">one request: voice, song, 1:23,</text>
+<text x="718" y="261" fill="#ff8a4c">filters, volume, pause</text>
+<text x="630" y="394" text-anchor="middle" font-size="15" fill="#9fb0c0">short gap</text>
+<text x="600" y="486" text-anchor="middle" font-size="17" fill="#9fb0c0">Same song, same queue, no second trackStart.</text>
+</g></svg>

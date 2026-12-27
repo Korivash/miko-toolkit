@@ -1,0 +1,28 @@
+name: Something is broken
+description: The bot did something it should not
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can it be repeated?
+      description: The smallest piece of code that shows it.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: miko-toolkit, Lavalink, discord.js, Node.js
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Take out tokens and passwords.
+      render: text
