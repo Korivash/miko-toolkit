@@ -2,6 +2,13 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may change the API.
 
+## 0.1.1 - 2026-12-27
+
+- Songs from Spotify, Apple Music, Deezer and Tidal no longer take the first search hit unchecked. Title, artist and length are compared, and an added "live", "cover" or "remix" is passed over
+- If YouTube Music has no match, YouTube is asked too, first by the recording code (ISRC) when there is one
+- If nothing matches, the first hit still plays, but under its own name
+- The tests also run on Windows
+
 ## 0.1.0 - 2026-12-27
 
 First public version.

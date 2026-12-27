@@ -1,6 +1,36 @@
-import type { MikoRawTrack, MikoTrack } from "../types.js";
+import type { MikoRawTrack, MikoSearchOptions, MikoSearchResult, MikoTrack } from "../types.js";
+import { findSameLength, findSameSong, isrcOf } from "./SameSong.js";
 
 const CATALOGUES = ["spotify", "apple", "deezer", "tidal"];
+const SEARCH_AGAIN_MS = 8_000;
+
+type Search = { search(query: string, options?: MikoSearchOptions): Promise<MikoSearchResult> };
+
+async function searchAgain(
+  manager: Search,
+  song: MikoTrack,
+  text: string,
+  options: MikoSearchOptions,
+): Promise<MikoTrack | undefined> {
+  const isrc = isrcOf(song);
+  for (const query of [isrc && `"${isrc}"`, text]) {
+    if (!query) continue;
+    const { tracks } = await manager
+      .search(query, { ...options, engine: "youtube" })
+      .catch(() => ({ tracks: [] as MikoTrack[] }));
+    const found = findSameSong(tracks, song) ?? (query !== text ? findSameLength(tracks.slice(0, 1), song) : undefined);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+function inTime<T>(work: Promise<T>): Promise<T | undefined> {
+  let timer: Parameters<typeof clearTimeout>[0];
+  const late = new Promise<undefined>((done) => {
+    timer = setTimeout(done, SEARCH_AGAIN_MS);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
 
 /** Spotify and friends describe songs, but a node usually plays them from somewhere else. */
 export function isCatalogueTrack(track: Pick<MikoTrack, "sourceName">): boolean {
@@ -39,13 +69,19 @@ export function createMikoTrack(raw: MikoRawTrack, requester?: unknown): MikoTra
       const query = catalogue && words ? words : (this.uri ?? words);
       const engine = options.engine ?? (catalogue ? "youtube_music" : undefined);
       const { tracks } = await manager.search(query, engine ? { ...options, engine } : options);
-      const playable = tracks[0];
+      let playable = tracks[0];
+      let same = true;
+      if (catalogue && words && !options.engine) {
+        const found = findSameSong(tracks, this) ?? (await inTime(searchAgain(manager, this, words, options)));
+        same = Boolean(found);
+        playable = found ?? playable;
+      }
       if (!playable) return this;
 
       const { title, author, uri, duration, artworkUrl, getUserData } = this;
-      const label = catalogue
-        ? { title, author, uri, duration, artworkUrl, isPlayable: Boolean(playable.encoded) }
-        : {};
+      // Another recording keeps its own name, so the bot shows what is heard.
+      const label =
+        catalogue && same ? { title, author, uri, duration, artworkUrl, isPlayable: Boolean(playable.encoded) } : {};
       return Object.assign(this, playable, label, {
         requester: this.requester,
         getUserData,

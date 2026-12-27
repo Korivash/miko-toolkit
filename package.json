@@ -1,6 +1,6 @@
 {
   "name": "@mikoradio/miko",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Lavalink v4 client for Discord music bots that keeps the song going when a node does not.",
   "keywords": [
     "discord",

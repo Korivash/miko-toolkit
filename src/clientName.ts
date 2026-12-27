@@ -1,1 +1,1 @@
-export const CLIENT_NAME = "miko-toolkit/0.1.0";
+export const CLIENT_NAME = "miko-toolkit/0.1.1";
