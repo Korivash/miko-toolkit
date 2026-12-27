@@ -29,7 +29,7 @@ A song that was heard for 10 seconds resets the count, and so does a person who 
 
 ## Two nodes with a `NodeCover`
 
-**Songs.** When a node reports an error, reports a stuck track or refuses a start, the song moves once to the other node. Voice, song, position, filters and volume travel in a single request. If the other node cannot read the track, it is looked up there by link, then by title with a length within 7 seconds. Errors that say the song is gone for everybody, removed or private for instance, cause no move.
+**Songs.** When a node reports an error, reports a stuck track or refuses a start, the song moves once to the other node. Voice, song, position, filters and volume travel in a single request. If the other node cannot read the track, it is looked up there by link, then by title and artist, with a length within 7 seconds. Errors that say the song is gone for everybody, removed or private for instance, cause no move.
 
 **Searches.** The first node gets 3.5 seconds, or 5 for a link. After that, or at once after an error or an empty answer, the second one is asked as well.
 
