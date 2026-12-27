@@ -18,15 +18,14 @@ async function searchAgain(
     const { tracks } = await manager
       .search(query, { ...options, engine: "youtube" })
       .catch(() => ({ tracks: [] as MikoTrack[] }));
-    const found =
-      findSameSong(tracks, song) ?? (query !== text ? findSameLength(tracks.slice(0, 1), song) : undefined);
+    const found = findSameSong(tracks, song) ?? (query !== text ? findSameLength(tracks.slice(0, 1), song) : undefined);
     if (found) return found;
   }
   return undefined;
 }
 
 function inTime<T>(work: Promise<T>): Promise<T | undefined> {
-  let timer: ReturnType<typeof setTimeout>;
+  let timer: Parameters<typeof clearTimeout>[0];
   const late = new Promise<undefined>((done) => {
     timer = setTimeout(done, SEARCH_AGAIN_MS);
   });
