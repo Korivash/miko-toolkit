@@ -81,9 +81,7 @@ export function createMikoTrack(raw: MikoRawTrack, requester?: unknown): MikoTra
       const { title, author, uri, duration, artworkUrl, getUserData } = this;
       // Another recording keeps its own name, so the bot shows what is heard.
       const label =
-        catalogue && same
-          ? { title, author, uri, duration, artworkUrl, isPlayable: Boolean(playable.encoded) }
-          : {};
+        catalogue && same ? { title, author, uri, duration, artworkUrl, isPlayable: Boolean(playable.encoded) } : {};
       return Object.assign(this, playable, label, {
         requester: this.requester,
         getUserData,
