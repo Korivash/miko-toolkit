@@ -259,6 +259,7 @@ test("node move rollback never deletes a newly established destination session",
 });
 
 test("adding a song while paused does not restart or unpause the current one", async (t) => {
+  t.mock.method(Date, "now", () => 1_000_000);
   const { link, calls } = fixture(t);
   const player = await link.create(options);
   await player.play(song("a"));
